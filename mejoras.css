@@ -11,7 +11,7 @@ h4{margin:1rem 0 .4rem}
 nav{box-shadow:1px 0 0 var(--line)}
 nav a{border-left:3px solid transparent;transition:background .15s,border-color .15s}
 nav a:hover,nav a:focus-visible{border-left-color:var(--acc)}
-.tw{box-shadow:0 1px 2px rgb(0 0 0/.06);max-height:75vh;overflow:auto}
+.tw{box-shadow:0 1px 2px rgba(255, 0, 0, 0.06);max-height:75vh;overflow:auto}
 .d thead th{position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--line)}
 .d tbody tr:nth-child(even):not(.grp){background:color-mix(in srgb,var(--accbg) 35%,transparent)}
 .d tbody tr:hover:not(.grp){background:var(--accbg)}
