@@ -221,7 +221,7 @@ add("inicio", "Inicio", [], `
   </tbody></table>`);
 
 /* 1. Productos */
-const figs = D.figuras.map((g,i) => `<figure id="fig${i}"><a href="${esc(g.f)}" target="_blank" rel="noopener" title="Abrir a tamaño completo"><img src="${esc(g.f)}" alt="${esc(g.t)}" loading="lazy" onerror="this.parentNode.outerHTML='<div class=ph>Falta la imagen ${esc(g.f)}</div>'"></a><figcaption>${esc(g.t)} <small>(clic para ampliar)</small></figcaption></figure>`);
+const figs = D.figuras.map((g,i) => `<figure class="viz" id="fig${i}"><div class="vbar"><b>${esc(g.t)}</b><span><button type="button" data-a="out" aria-label="Alejar">−</button><button type="button" data-a="in" aria-label="Acercar">+</button><button type="button" data-a="fit">Ajustar</button><button type="button" data-a="one">100 %</button><button type="button" data-a="full">Pantalla completa</button></span></div><div class="vw" tabindex="0" role="img" aria-label="${esc(g.t)}"><img class="st" src="${esc(g.f)}" alt="${esc(g.t)}" draggable="false"></div><figcaption>Arrastra para moverte · Ctrl + rueda, pellizco o botones para ampliar · doble clic acerca</figcaption></figure>`);
 const secs1 = [["pbs","PBS de alto nivel y completo"],["pfd","Flujo de productos"],["wbs","Estructura de trabajo"],["red","Red de actividades e hitos"]];
 add("productos", "1. Estructura de productos y de trabajo", secs1, `
   <h2>1. Estructura de productos y de trabajo del proyecto</h2>
@@ -307,6 +307,54 @@ function costes(){
      <tr><td>Total del proyecto</td><td class="n">${totH} h</td><td class="n">${f(totH*r+mat)}</td></tr>`);
 }
 $("#rate").addEventListener("input", costes); costes();
+
+/* Visor con zoom y desplazamiento para los diagramas */
+function initViewer(fig){
+  const vw=fig.querySelector(".vw"), img=vw.querySelector("img"), P=new Map();
+  let k=1,x=0,y=0,fit=1,fitted=true;
+  const apply=()=>{img.style.transform=`translate(${x}px,${y}px) scale(${k})`};
+  const doFit=()=>{ if(!img.naturalWidth) return;
+    const w=vw.clientWidth,h=vw.clientHeight;
+    fit=Math.min(w/img.naturalWidth,h/img.naturalHeight,1); k=fit;
+    x=(w-img.naturalWidth*k)/2; y=(h-img.naturalHeight*k)/2; fitted=true; apply(); };
+  const zoom=(f,cx=vw.clientWidth/2,cy=vw.clientHeight/2)=>{
+    const nk=Math.min(Math.max(k*f,fit*.5),8);
+    x=cx-(cx-x)*nk/k; y=cy-(cy-y)*nk/k; k=nk; fitted=false; apply(); };
+  const pos=e=>{const r=vw.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  img.addEventListener("error",()=>{vw.outerHTML=`<div class="ph">Falta la imagen ${img.getAttribute("src")}</div>`});
+  img.complete&&img.naturalWidth ? doFit() : img.addEventListener("load",doFit);
+  vw.addEventListener("pointerdown",e=>{vw.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);vw.classList.add("grab")});
+  vw.addEventListener("pointermove",e=>{
+    const o=P.get(e.pointerId); if(!o) return;
+    if(P.size===1){x+=e.clientX-o[0];y+=e.clientY-o[1];fitted=false;apply();P.set(e.pointerId,[e.clientX,e.clientY]);}
+    else{
+      const [a,b]=[...P.values()], d0=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      P.set(e.pointerId,[e.clientX,e.clientY]);
+      const [c,d]=[...P.values()], d1=Math.hypot(c[0]-d[0],c[1]-d[1]), r=vw.getBoundingClientRect();
+      if(d0) zoom(d1/d0,(c[0]+d[0])/2-r.left,(c[1]+d[1])/2-r.top);
+    }});
+  const up=e=>{P.delete(e.pointerId); if(!P.size) vw.classList.remove("grab")};
+  vw.addEventListener("pointerup",up); vw.addEventListener("pointercancel",up);
+  vw.addEventListener("wheel",e=>{
+    if(!(e.ctrlKey||e.metaKey||document.fullscreenElement===fig)) return;
+    e.preventDefault(); const [cx,cy]=pos(e);
+    zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),cx,cy);},{passive:false});
+  vw.addEventListener("dblclick",e=>{const [cx,cy]=pos(e);zoom(2,cx,cy)});
+  vw.addEventListener("keydown",e=>{
+    const m={"+":()=>zoom(1.25),"=":()=>zoom(1.25),"-":()=>zoom(.8),"0":doFit,
+      ArrowLeft:()=>{x+=60;apply()},ArrowRight:()=>{x-=60;apply()},ArrowUp:()=>{y+=60;apply()},ArrowDown:()=>{y-=60;apply()}}[e.key];
+    if(m){e.preventDefault();m();fitted=false;if(e.key==="0")fitted=true;}});
+  const full=fig.querySelector('[data-a=full]');
+  if(!fig.requestFullscreen) full.hidden=true;
+  fig.querySelector(".vbar").addEventListener("click",e=>{
+    const a=e.target.dataset.a; if(!a) return;
+    if(a==="in") zoom(1.4); else if(a==="out") zoom(1/1.4); else if(a==="fit") doFit();
+    else if(a==="one") zoom(1/k);
+    else if(a==="full") document.fullscreenElement ? document.exitFullscreen() : fig.requestFullscreen();});
+  document.addEventListener("fullscreenchange",()=>setTimeout(doFit,60));
+  addEventListener("resize",()=>{if(fitted) doFit()});
+}
+document.querySelectorAll("figure.viz").forEach(initViewer);
 
 /* Al imprimir, abre todos los desplegables */
 addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
