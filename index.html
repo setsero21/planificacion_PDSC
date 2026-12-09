@@ -87,7 +87,6 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 <script>
 /* ============================================================
    DATOS — edita solo este bloque. El resto de la página se genera sola.
-   Usa los alias (M1, M2, M3) mientras los nombres reales no deban publicarse.
    ============================================================ */
 const D = {
   meta: {
@@ -128,7 +127,7 @@ const D = {
     {
       id:"Orestes Sancho López", alias:"Orestes", correo:"orestes.sancho23@estudiantes.uva.es", rol:"Planificador, documentador",
       capacidad:"12 h/semana",
-      disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-14", ""],
+      disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-15", ""],
       estres:[5,2,null],               
       tec:{Reporting:4, Java:3, JavaScript:4, "SysOP-Linux":1, "Web-dev":5},
       soc:{Comunicador:1, Mediador:3, Organizador:5, Conseguidor:1, "Crítico":4, Iniciador:2, Compromiso:5}
@@ -151,14 +150,13 @@ const D = {
     }
   ],
   roles: [
-    {rol:"Planificador", func:"Estructuras de producto y trabajo, plan, riesgos, costes y seguimiento", miembros:["M1"]},
-    {rol:"Documentador", func:"Actas, informes semanales, informe del proyecto y documentación", miembros:["M1"]},
-    {rol:"Codificador",  func:"Portal web, repositorio y aplicación", miembros:[]},
-    {rol:"Diseñador",    func:"Diagramas y modelado del sistema", miembros:[]}
+    {rol:"Planificador", func:"Estructuras de producto y trabajo, plan, riesgos, costes y seguimiento", miembros:["Orestes"]},
+    {rol:"Documentador", func:"Actas, informes semanales, informe del proyecto y documentación", miembros:["Orestes, Iria, Álvaro"]},
+    {rol:"Codificador",  func:"Portal web, repositorio y aplicación", miembros:["Álvaro"]},
+    {rol:"Diseñador",    func:"Diagramas y modelado del sistema", miembros:["Iria"]}
   ],
   // Rol por tarea según la red de actividades (verifícalo: la imagen es pequeña)
   rolTarea: {A01:"Planificador",A02:"Planificador",A03:"Planificador",A04:"Planificador",A05:"Planificador",A06:"Documentador",A07:"Planificador",A08:"Documentador",A09:"Planificador",A10:"Planificador",A11:"Planificador",A12:"Documentador",A13:"Documentador",A14:"Documentador",B01:"Codificador",B02:"Codificador",B03:"Codificador",B04:"Codificador",B05:"Codificador",B06:"Codificador",B07:"Documentador",B08:"Codificador",C01:"Diseñador",C02:"Diseñador",C03:"Diseñador",C04:"Diseñador",C05:"Diseñador",C06:"Diseñador",C07:"Diseñador",C08:"Diseñador",C09:"Diseñador",C10:"Diseñador",C11:"Diseñador",C12:"Diseñador",C13:"Documentador",C14:"Documentador",D01:"Codificador",D02:"Codificador",D03:"Codificador",D04:"Codificador",D05:"Codificador",D06:"Codificador",D07:"Codificador",D08:"Codificador"},
-  // [id, nombre, horas M1, horas M2, horas M3]  (null = sin registrar)
   tareas: [
     ["A","Planificación y gestión"],
     ["A01","Definir PBS de alto nivel",null,null,3],["A02","Definir PBS completo",null,null,1],
@@ -169,15 +167,15 @@ const D = {
     ["A11","Comprobar objetivos cumplidos"],["A12","Elaborar informes semanales",null,null,2],
     ["A13","Documentar reuniones",1,1,2],["A14","Elaborar informe del proyecto"],
     ["B","Portal web"],
-    ["B01","Desarrollar el inicio de la web"],["B02","Desarrollar la sección de reuniones"],
-    ["B03","Desarrollar la sección del equipo"],["B04","Desarrollar la sección de productos"],
+    ["B01","Desarrollar el inicio de la web",null,null,1],["B02","Desarrollar la sección de reuniones"],
+    ["B03","Desarrollar la sección del equipo",null,null,1],["B04","Desarrollar la sección de productos",null,null,1],
     ["B05","Desarrollar la sección de informes"],["B06","Desarrollar la sección de cierre"],
     ["B07","Subir documentación"],["B08","Publicar la página"],
     ["C","Diseño"],
     ["C01","Definir paquetes",1,1,1],["C02","Elaborar modelo de datos",2,2],
     ["C03","Elaborar diagrama Decomposition style",2,2],["C04","Elaborar diagrama Uses style",1,2],
     ["C05","Elaborar diagrama de herencias",2,2],["C06","Elaborar diagrama C&C",2,2],
-    ["C07","Elaborar diagrama de despliegue"],["C08","Detallar las clases"],
+    ["C07","Elaborar diagrama de despliegue",2],["C08","Detallar las clases"],
     ["C09","Diseñar clases del caso de uso 2"],["C10","Diseñar secuencia del caso de uso 2"],
     ["C11","Diseñar clases del caso de uso 4"],["C12","Diseñar secuencia del caso de uso 4"],
     ["C13","Documentar decisiones iniciales"],["C14","Agrupar diagramas en informe final"],
@@ -304,7 +302,7 @@ const skill = o => Object.entries(o).map(([k,v]) => `<div class="skill"><span>${
 const ficha = m => `<details><summary>${esc(m.id)} · ${esc(m.alias)} — ${esc(m.rol)}</summary>
   <p>Correo: ${esc(m.correo)} · Capacidad: ${esc(m.capacidad)}</p>
   ${tbl(["Concepto","Ronda 1","Ronda 2","Ronda 3"],[
-    `<tr><td>Disponibilidad</td>${[0,1,2,3].map(i=>`<td>${esc(m.disponibilidad[i]) || "—"}</td>`).join("")}</tr>`,
+    `<tr><td>Disponibilidad</td>${[0,1,2].map(i=>`<td>${esc(m.disponibilidad[i]) || "—"}</td>`).join("")}</tr>`,
     `<tr><td>Estrés (0–5)</td><td>—</td>${[0,1,2].map(i=>`<td>${m.estres[i] ?? "—"}</td>`).join("")}</tr>`])}
   <div class="cols"><div><h4>Habilidades técnicas</h4>${skill(m.tec)}</div><div><h4>Habilidades sociales</h4>${skill(m.soc)}</div></div></details>`;
 const rolDe = id => D.rolTarea[id] || ({A:"Planificador",B:"Codificador",C:"Diseñador",D:"Codificador"})[id[0]];
@@ -318,7 +316,7 @@ add("equipo", "2. Estructura del equipo", [["integrantes","Información del equi
   ${tbl(["Rol","Funciones","Asignado a"], D.roles.map(r=>`<tr><td>${esc(r.rol)}</td><td>${esc(r.func)}</td><td>${r.miembros.join(", ")||"Por asignar"}</td></tr>`))}
   ${tbl(["Integrante","Alias","Rol principal"], mm.map(m=>`<tr><td>${esc(m.id)}</td><td>${esc(m.alias)}</td><td>${esc(m.rol)}</td></tr>`))}
   <h3 id="asignacion">Asignación de tareas (horas por integrante)</h3>
-  ${tbl(["Tarea","Descripción","Rol",{t:"M1 (h)",n:1},{t:"M2 (h)",n:1},{t:"M3 (h)",n:1}], D.tareas.map(filaT),
+  ${tbl(["Tarea","Descripción","Rol",{t:"Álvaro (h)",n:1},{t:"Iria (h)",n:1},{t:"Orestes (h)",n:1}], D.tareas.map(filaT),
     `<tr><td colspan="3">Esfuerzo total</td>${totals.map(x=>`<td class="n">${x}</td>`).join("")}</tr>`)}
   ${informe(D.informes.equipo)}`);
 
