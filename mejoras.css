@@ -37,16 +37,3 @@ ul.tags li{border:1px solid var(--line)}
   .d tbody tr:nth-child(even){background:none}
   summary::after{content:""}
 }
-
-/* Visor de diagramas */
-.viz .vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
-.viz .vbar span{display:flex;flex-wrap:wrap;gap:.3rem}
-.viz .vbar button{font:inherit;font-size:.85rem;min-width:2.2rem;padding:.3rem .7rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
-.viz .vbar button:hover{background:var(--accbg)}
-.viz .vw{position:relative;height:70vh;overflow:hidden;touch-action:none;cursor:grab;background:#fff;border:1px solid var(--line);border-radius:4px}
-.viz .vw.grab{cursor:grabbing}
-.viz .st{position:absolute;left:0;top:0;max-width:none;max-height:none;width:auto;height:auto;margin:0;border-radius:0;cursor:inherit;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none}
-figure.viz:fullscreen{background:var(--surf);padding:1rem;overflow:auto}
-figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
-@media (max-width:820px){.viz .vw{height:60vh}}
-@media print{.viz .vbar span{display:none}.viz .vw{height:auto;overflow:visible;border:0}.viz .st{position:static;transform:none!important;max-width:100%!important;max-height:none}}
