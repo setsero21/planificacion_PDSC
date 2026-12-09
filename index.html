@@ -91,13 +91,13 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
    ============================================================ */
 const D = {
   meta: {
-    titulo: "Documentación de planificación y gestión del proyecto de la asignatura PDSC Curso 2025-26. Grado en Informática e InDat - UVA.",
-    equipo: "Equipo X",                      // ← nombre del equipo
-    componentes: ["M1", "M2", "M3"],
+    titulo: "Documentación de planificación y gestión del proyecto de la asignatura PDSC Curso 2025-26. Grado en Informática - UVA.",
+    equipo: "Grupo 4",                 
+    componentes: ["Orestes", "Iria", "Álvaro"],
     version: "0.1",
-    fecha: "2026/12/09",                    // aaaa/mm/dd
+    fecha: "18/12/2026",                   
     url: "https://TU-USUARIO.github.io/TU-REPO/",
-    resumen: "Este documento contiene la información referente a los contenidos de planificación y gestión de proyectos de la práctica presentada para la asignatura “Planificación y Diseño de Sistemas Computacionales” en el curso 2025-2026 del Grado en Ingeniería Informática Mención Computación y el Programa Conjunto de Informática y Estadística de la Universidad de Valladolid."
+    resumen: "Este documento contiene la información referente a los contenidos de planificación y gestión de proyectos de la práctica presentada para la asignatura “Planificación y Diseño de Sistemas Computacionales” en el curso 2025-2026 del Grado en Ingeniería Informática Mención Computación."
   },
   // Imágenes: copia los PNG en la carpeta img/ con estos nombres (o cambia el nombre aquí)
   figuras: [
@@ -109,11 +109,11 @@ const D = {
   ],
   hitos: [
     // Leídos de la red de actividades. Añade la fecha prevista de cada uno.
-    {nombre:"H1 · Planificación del alcance definida", fecha:"", estado:"Cumplido"},
+    {nombre:"H1 · Planificación del alcance definida", fecha:"07/12/2026", estado:"Cumplido"},
     {nombre:"H2 · Documentación de planificación completada", fecha:"", estado:"Pendiente"},
     {nombre:"H3 · Web de planificación completada", fecha:"", estado:"Pendiente"},
     {nombre:"H4 · Modelado de diseño completado", fecha:"", estado:"Pendiente"},
-    {nombre:"H5 · Entorno de trabajo preparado", fecha:"", estado:"Cumplido"},
+    {nombre:"H5 · Entorno de trabajo preparado", fecha:"30/11/2026", estado:"Cumplido"},
     {nombre:"H6 · Casos de uso implementados", fecha:"", estado:"Pendiente"},
     {nombre:"H7 · Aplicación integrada y comprobada", fecha:"", estado:"Pendiente"},
     {nombre:"H8 · Proyecto PistaLibre completado", fecha:"", estado:"Pendiente"}
@@ -126,14 +126,29 @@ const D = {
   },
   integrantes: [
     {
-      id:"M1", alias:"M1a", correo:"M1@correo", rol:"Planificador, documentador",
+      id:"Orestes Sancho López", alias:"Orestes", correo:"orestes.sancho23@estudiantes.uva.es", rol:"Planificador, documentador",
       capacidad:"12 h/semana",
-      disponibilidad:["L-X-V / Mañanas hasta las 14", "L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19", ""],
-      estres:[null,null,null],               // por ronda, 0 (mín) a 5 (máx)
+      disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-14", ""],
+      estres:[5,2,null],               
       tec:{Reporting:4, Java:3, JavaScript:4, "SysOP-Linux":1, "Web-dev":5},
       soc:{Comunicador:1, Mediador:3, Organizador:5, Conseguidor:1, "Crítico":4, Iniciador:2, Compromiso:5}
+    },
+    {
+      id:"Iria Ramos Prados", alias:"Iria", correo:"iria.ramos22@estudiantes.uva.es", rol:"Diseñador, documentador",
+      capacidad:"12 h/semana",
+      disponibilidad:["L 18-20, J 10-13, V 9-11, S 12-14, S 20:30-21:30", "L 13-14, L 18-20", ""],
+      estres:[4,4,null],               
+      tec:{Reporting:4, Java:3, JavaScript:1, "SysOP-Linux":2, "Web-dev":3},
+      soc:{Comunicador:4, Mediador:5, Organizador:4, Conseguidor:2, "Crítico":3, Iniciador:2, Compromiso:4}
+    },
+    {
+      id:"Álvaro Mielgo Martín", alias:"Álvaro", correo:"alvaro.mielg22@estudiantes.uva.es", rol:"Codificador, documentador",
+      capacidad:"12 h/semana",
+      disponibilidad:["L 18-20, M 11-12, J 12-13, V 9-11, S 12:30-13:30, S 19:30-21:30, D 17-19", "L 18-20, X 11-13", ""],
+      estres:[3,4,null],               
+      tec:{Reporting:2, Java:4, JavaScript:3, "SysOP-Linux":5, "Web-dev":3},
+      soc:{Comunicador:3, Mediador:2, Organizador:2, Conseguidor:4, "Crítico":5, Iniciador:3, Compromiso:4}
     }
-    // Copia el bloque anterior para M2 y M3
   ],
   roles: [
     {rol:"Planificador", func:"Estructuras de producto y trabajo, plan, riesgos, costes y seguimiento", miembros:["M1"]},
@@ -142,8 +157,7 @@ const D = {
     {rol:"Diseñador",    func:"Diagramas y modelado del sistema", miembros:[]}
   ],
   // Rol por tarea según la red de actividades (verifícalo: la imagen es pequeña)
-  rolTarea: {A06:"Documentador",A08:"Documentador",A12:"Documentador",A13:"Documentador",A14:"Documentador",
-    B07:"Documentador",C13:"Documentador",C14:"Documentador"},
+  rolTarea: {A01:"Planificador",A02:"Planificador",A03:"Planificador",A04:"Planificador",A05:"Planificador",A06:"Documentador",A07:"Planificador",A08:"Documentador",A09:"Planificador",A10:"Planificador",A11:"Planificador",A12:"Documentador",A13:"Documentador",A14:"Documentador",B01:"Codificador",B02:"Codificador",B03:"Codificador",B04:"Codificador",B05:"Codificador",B06:"Codificador",B07:"Documentador",B08:"Codificador",C01:"Diseñador",C02:"Diseñador",C03:"Diseñador",C04:"Diseñador",C05:"Diseñador",C06:"Diseñador",C07:"Diseñador",C08:"Diseñador",C09:"Diseñador",C10:"Diseñador",C11:"Diseñador",C12:"Diseñador",C13:"Documentador",C14:"Documentador",D01:"Codificador",D02:"Codificador",D03:"Codificador",D04:"Codificador",D05:"Codificador",D06:"Codificador",D07:"Codificador",D08:"Codificador"},
   // [id, nombre, horas M1, horas M2, horas M3]  (null = sin registrar)
   tareas: [
     ["A","Planificación y gestión"],
@@ -175,11 +189,35 @@ const D = {
   ],
   reuniones: [
     {
-      fecha:"30/11/2026 18:00", lugar:"Sala 1", asistentes:["M1","M2","M3"],
+      fecha:"30/11/2026 18:00", lugar:"Sala Hedy Lamarr", asistentes:["Orestes","Iria","Álvaro"],
       asuntos:["Gestor del Git y archivos iniciales","Decidir cuándo y cómo nos reunimos","Análisis inicial del proyecto"],
-      acuerdos:["M2 es GitAdmin","M2 busca las licencias","Decidimos frecuencia de reuniones","Revisión individual del enunciado en vista de la próxima reunión"]
+      acuerdos:["Álvaro es GitAdmin","Álvaro busca las licencias","Decidimos frecuencia de reuniones","Revisión individual del enunciado en vista de la próxima reunión"]
+    },
+    {
+      fecha:"03/12/2026 10:00", lugar:"Sala Hedy Lamarr", asistentes:["Orestes","Iria"],
+      asuntos:["Elección de tecnologías para el proyecto","Secuencia de trabajo"],
+      acuerdos:["Utilización de Visual Studio Code como IDE","Utilización de Visual Paradigm para el desarrollo de diagramas UML","Utilización de PostgreSQL para la realización del modelado de SQL","Utilización de Java 17 para la codificación del proyecto","Comenzar con la definición de paquetes y clases"]
+    },
+    {
+      fecha:"04/12/2026 09:00", lugar:"Telemática", asistentes:["Iria","Álvaro"],
+      asuntos:["Revisar diagramas realizados","Añadir nuevos diagramas"],
+      acuerdos:["Finalización de diagramas 1, 2 y 3","Planteamiento de diagrama 4"]
+    },
+    {
+      fecha:"05/12/2026 12:30", lugar:"Telemática", asistentes:["Iria","Álvaro"],
+      asuntos:["Añadir nuevos diagramas","Configuración de agentes para la futura codificación"],
+      acuerdos:["Finalización de diagrama 4","Planteamiento de diagrama 5", "Utilización de Antigravity y Copilot como agentes de codificación"]
+    },
+    {
+      fecha:"05/12/2026 20:30", lugar:"Telemática", asistentes:["Iria","Álvaro"],
+      asuntos:["Añadir nuevos diagramas"],
+      acuerdos:["Estructuración inicial del diagrama 5"]
+    },
+    {
+      fecha:"06/12/2026 18:00", lugar:"Telemática", asistentes:["Orestes","Iria","Álvaro"],
+      asuntos:["Actualización de la situacion del proyecto","Añadir nuevos diagramas"],
+      acuerdos:["Sincronización de partes de planificación y diseño","Realización del diagrama 6"]
     }
-    // Copia el bloque anterior para cada reunión nueva
   ],
   semanas: [
     {
@@ -189,6 +227,22 @@ const D = {
       completadas:["Definir PBS de alto nivel","Definir PBS completo","Definir PFD","Definir WBS","Crear red de actividades","Rellenar la plantilla de Excel","Especificar roles de los miembros","Definir paquetes","Elaborar diagrama Decomposition style","Elaborar diagrama Uses style","Elaborar diagrama de herencias","Elaborar modelo de datos","Crear y configurar el repositorio"],
       progreso:["Documentar tareas asignadas","Elaborar informes semanales","Documentar reuniones"],
       productos:["PBS alto nivel","PBS completo","PFD","WBS","Red de actividades","Excel del equipo","Roles","Diagrama de paquetes","Diagrama de Decomposition","Diagrama de Uses","Diagrama de Inheritance","Diagrama del modelo de datos"]
+    },
+    {
+      n:2, rango:"7/12/2026 - 13/12/2026",
+      incidencias:"",
+      reuniones:[""],
+      completadas:[""],
+      progreso:[""],
+      productos:[""]
+    },
+    {
+      n:3, rango:"14/12/2026 - 18/12/2026",
+      incidencias:"",
+      reuniones:[""],
+      completadas:[""],
+      progreso:[""],
+      productos:[""]    
     }
   ],
   riesgos: [
@@ -249,7 +303,7 @@ const mm = D.integrantes;
 const skill = o => Object.entries(o).map(([k,v]) => `<div class="skill"><span>${esc(k)}</span><span class="bar"><i style="width:${v*20}%"></i></span><b>${v}</b></div>`).join("");
 const ficha = m => `<details><summary>${esc(m.id)} · ${esc(m.alias)} — ${esc(m.rol)}</summary>
   <p>Correo: ${esc(m.correo)} · Capacidad: ${esc(m.capacidad)}</p>
-  ${tbl(["Concepto","Base","Ronda 1","Ronda 2","Ronda 3"],[
+  ${tbl(["Concepto","Ronda 1","Ronda 2","Ronda 3"],[
     `<tr><td>Disponibilidad</td>${[0,1,2,3].map(i=>`<td>${esc(m.disponibilidad[i]) || "—"}</td>`).join("")}</tr>`,
     `<tr><td>Estrés (0–5)</td><td>—</td>${[0,1,2].map(i=>`<td>${m.estres[i] ?? "—"}</td>`).join("")}</tr>`])}
   <div class="cols"><div><h4>Habilidades técnicas</h4>${skill(m.tec)}</div><div><h4>Habilidades sociales</h4>${skill(m.soc)}</div></div></details>`;
