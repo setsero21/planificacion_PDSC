@@ -303,7 +303,7 @@ const ficha = m => `<details><summary>${esc(m.id)} · ${esc(m.alias)} — ${esc(
   <p>Correo: ${esc(m.correo)} · Capacidad: ${esc(m.capacidad)}</p>
   ${tbl(["Concepto","Ronda 1","Ronda 2","Ronda 3"],[
     `<tr><td>Disponibilidad</td>${[0,1,2].map(i=>`<td>${esc(m.disponibilidad[i]) || "—"}</td>`).join("")}</tr>`,
-    `<tr><td>Estrés (0–5)</td><td>—</td>${[0,1,2].map(i=>`<td>${m.estres[i] ?? "—"}</td>`).join("")}</tr>`])}
+    `<tr><td>Estrés (0–5)</td>${[0,1,2].map(i=>`<td>${m.estres[i] ?? "—"}</td>`).join("")}</tr>`])}
   <div class="cols"><div><h4>Habilidades técnicas</h4>${skill(m.tec)}</div><div><h4>Habilidades sociales</h4>${skill(m.soc)}</div></div></details>`;
 const rolDe = id => D.rolTarea[id] || ({A:"Planificador",B:"Codificador",C:"Diseñador",D:"Codificador"})[id[0]];
 const filaT = t => t.length === 2
