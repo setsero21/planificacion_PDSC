@@ -104,7 +104,8 @@ const D = {
     {f:"img/pbs-completo.png",   t:"PBS completo"},
     {f:"img/pfd.png",            t:"Diagrama de flujo de productos (PFD)"},
     {f:"img/wbs.png",            t:"Estructura de trabajo (WBS)"},
-    {f:"img/red-actividades.png",t:"Red de actividades (precedencia, esfuerzo y roles). Hitos marcados en el diagrama."}
+    {f:"img/red-actividades.png",t:"Red de actividades (precedencia, esfuerzo y roles). Hitos marcados en el diagrama."},
+    {f:"img/gantt.png",          t:"Diagrama de Gantt"}
   ],
   hitos: [
     // Leídos de la red de actividades. Añade la fecha prevista de cada uno.
@@ -286,7 +287,7 @@ add("inicio", "Inicio", [], `
 
 /* 1. Productos */
 const figs = D.figuras.map((g,i) => `<figure class="viz" id="fig${i}"><div class="vbar"><b>${esc(g.t)}</b><span><button type="button" data-a="out" aria-label="Alejar">−</button><button type="button" data-a="in" aria-label="Acercar">+</button><button type="button" data-a="fit">Ajustar</button><button type="button" data-a="one">100 %</button><button type="button" data-a="full">Pantalla completa</button></span></div><div class="vw" tabindex="0" role="img" aria-label="${esc(g.t)}"><img class="st" src="${esc(g.f)}" alt="${esc(g.t)}" draggable="false"></div><figcaption>Arrastra para moverte · Ctrl + rueda, pellizco o botones para ampliar · doble clic acerca</figcaption></figure>`);
-const secs1 = [["pbs","PBS de alto nivel y completo"],["pfd","Flujo de productos"],["wbs","Estructura de trabajo"],["red","Red de actividades e hitos"]];
+const secs1 = [["pbs","PBS de alto nivel y completo"],["pfd","Flujo de productos"],["wbs","Estructura de trabajo"],["red","Red de actividades e hitos"],["gantt","Diagrama de Gantt"]];
 add("productos", "1. Estructura de productos y de trabajo", secs1, `
   <h2>1. Estructura de productos y de trabajo del proyecto</h2>
   <h3 id="pbs">Estructura de descomposición de producto</h3>${figs[0]}${figs[1]}
@@ -294,6 +295,9 @@ add("productos", "1. Estructura de productos y de trabajo", secs1, `
   <h3 id="wbs">Estructura de trabajo</h3>${figs[3]}
   <h3 id="red">Red de actividades e hitos</h3>${figs[4]}
   ${D.hitos.length ? tbl(["Hito","Fecha","Estado"], D.hitos.map(h=>`<tr><td>${esc(h.nombre)}</td><td>${esc(h.fecha)}</td><td>${esc(h.estado)}</td></tr>`)) : "<p>Hitos pendientes de definir.</p>"}
+  <h3 id="gantt">Diagrama de Gantt</h3>
+  <p>Calculado a partir de las duraciones y precedencias de la red de actividades. El eje está en horas de trabajo desde el inicio del proyecto, no en fechas.</p>
+  ${figs[5]}
   ${informe(D.informes.producto)}`);
 
 /* 2. Equipo */
