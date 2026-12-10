@@ -296,7 +296,6 @@ add("productos", "1. Estructura de productos y de trabajo", secs1, `
   <h3 id="red">Red de actividades e hitos</h3>${figs[4]}
   ${D.hitos.length ? tbl(["Hito","Fecha","Estado"], D.hitos.map(h=>`<tr><td>${esc(h.nombre)}</td><td>${esc(h.fecha)}</td><td>${esc(h.estado)}</td></tr>`)) : "<p>Hitos pendientes de definir.</p>"}
   <h3 id="gantt">Diagrama de Gantt</h3>
-  <p>Calculado a partir de las duraciones y precedencias de la red de actividades. El eje está en horas de trabajo desde el inicio del proyecto, no en fechas.</p>
   ${figs[5]}
   ${informe(D.informes.producto)}`);
 
