@@ -127,7 +127,6 @@ const D = {
   integrantes: [
     {
       id:"Orestes Sancho López", alias:"Orestes", correo:"orestes.sancho23@estudiantes.uva.es", rol:"Planificador, documentador",
-      capacidad:"12 h/semana",
       disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-15", ""],
       estres:[5,2,null],               
       tec:{Reporting:4, Java:3, JavaScript:4, "SysOP-Linux":1, "Web-dev":5},
@@ -135,7 +134,6 @@ const D = {
     },
     {
       id:"Iria Ramos Prados", alias:"Iria", correo:"iria.ramos22@estudiantes.uva.es", rol:"Diseñador, documentador",
-      capacidad:"12 h/semana",
       disponibilidad:["L 18-20, J 10-13, V 9-11, S 12-14, S 20:30-21:30", "L 13-14, L 18-20", ""],
       estres:[4,4,null],               
       tec:{Reporting:4, Java:3, JavaScript:1, "SysOP-Linux":2, "Web-dev":3},
@@ -143,7 +141,6 @@ const D = {
     },
     {
       id:"Álvaro Mielgo Martín", alias:"Álvaro", correo:"alvaro.mielg22@estudiantes.uva.es", rol:"Codificador, documentador",
-      capacidad:"12 h/semana",
       disponibilidad:["L 18-20, M 11-12, J 12-13, V 9-11, S 12:30-13:30, S 19:30-21:30, D 17-19", "L 18-20, X 11-13", ""],
       estres:[3,4,null],               
       tec:{Reporting:2, Java:4, JavaScript:3, "SysOP-Linux":5, "Web-dev":3},
@@ -330,7 +327,7 @@ add("productos", "1. Estructura de productos y de trabajo", secs1, `
 const mm = D.integrantes;
 const skill = o => Object.entries(o).map(([k,v]) => `<div class="skill"><span>${esc(k)}</span><span class="bar"><i style="width:${v*20}%"></i></span><b>${v}</b></div>`).join("");
 const ficha = m => `<details><summary>${esc(m.id)} · ${esc(m.alias)} — ${esc(m.rol)}</summary>
-  <p>Correo: ${esc(m.correo)} · Capacidad: ${esc(m.capacidad)}</p>
+  <p>Correo: ${esc(m.correo)}</p>
   ${tbl(["Concepto","Ronda 1","Ronda 2","Ronda 3"],[
     `<tr><td>Disponibilidad</td>${[0,1,2].map(i=>`<td>${esc(m.disponibilidad[i]) || "—"}</td>`).join("")}</tr>`,
     `<tr><td>Estrés (0–5)</td>${[0,1,2].map(i=>`<td>${m.estres[i] ?? "—"}</td>`).join("")}</tr>`])}
