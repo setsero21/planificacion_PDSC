@@ -156,32 +156,32 @@ const D = {
     {rol:"Codificador",  func:"Portal web, repositorio y aplicación", miembros:["Álvaro"]},
     {rol:"Documentador", func:"Actas, informes semanales, informe del proyecto y documentación", miembros:["Orestes, Iria, Álvaro"]}
   ],
-  // Rol por tarea según la red de actividades (verifícalo: la imagen es pequeña)
-  rolTarea: {A01:"Planificador",A02:"Planificador",A03:"Planificador",A04:"Planificador",A05:"Planificador",A06:"Documentador",A07:"Planificador",A08:"Documentador",A09:"Planificador",A10:"Planificador",A11:"Planificador",A12:"Documentador",A13:"Documentador",A14:"Documentador",B01:"Codificador",B02:"Codificador",B03:"Codificador",B04:"Codificador",B05:"Codificador",B06:"Codificador",B07:"Documentador",B08:"Codificador",C01:"Diseñador",C02:"Diseñador",C03:"Diseñador",C04:"Diseñador",C05:"Diseñador",C06:"Diseñador",C07:"Diseñador",C08:"Diseñador",C09:"Diseñador",C10:"Diseñador",C11:"Diseñador",C12:"Diseñador",C13:"Documentador",C14:"Documentador",D01:"Codificador",D02:"Codificador",D03:"Codificador",D04:"Codificador",D05:"Codificador",D06:"Codificador",D07:"Codificador",D08:"Codificador"},
+  // Rol por tarea
+  rolTarea: {A01:"Planificador",A02:"Planificador",A03:"Planificador",A04:"Planificador",A05:"Planificador",A06:"Documentador",A07:"Planificador",A08:"Documentador",A09:"Planificador",A10:"Planificador",A11:"Planificador",A12:"Documentador",A13:"Documentador",A14:"Documentador",B01:"Codificador",B02:"Codificador",B03:"Codificador",B04:"Codificador",B05:"Codificador",B06:"Codificador",B07:"Documentador",B08:"Codificador",C01:"Diseñador",C02:"Diseñador",C03:"Diseñador",C04:"Diseñador",C05:"Diseñador",C06:"Diseñador",C07:"Diseñador",C08:"Diseñador",C09:"Diseñador",C10:"Diseñador",C11:"Documentador",C12:"Documentador",C13:"Diseñador",D01:"Codificador",D02:"Codificador",D03:"Codificador",D04:"Codificador",D05:"Codificador",D06:"Codificador",D07:"Codificador",D08:"Codificador"},
   tareas: [
     ["A","Planificación y gestión"],
     ["A01","Definir PBS de alto nivel",null,null,3],["A02","Definir PBS completo",null,null,1],
     ["A03","Definir PFD",null,null,3],["A04","Definir WBS",null,null,3],
     ["A05","Crear red de actividades",null,null,2],["A06","Rellenar plantilla de Excel",1,1,2],
     ["A07","Especificar roles de los miembros",null,null,1],["A08","Documentar tareas asignadas",null,null,2],
-    ["A09","Estimar costes y comprobar tiempos"],["A10","Identificar riesgos y conflictos"],
-    ["A11","Comprobar objetivos cumplidos"],["A12","Elaborar informes semanales",null,null,2],
+    ["A09","Estimar costes y comprobar tiempos",null,null,2],["A10","Identificar riesgos y conflictos"],
+    ["A11","Comprobar objetivos cumplidos"],["A12","Elaborar informes semanales",null,null,3],
     ["A13","Documentar reuniones",1,1,2],["A14","Elaborar informe del proyecto"],
     ["B","Portal web"],
     ["B01","Desarrollar el inicio de la web",null,null,1],["B02","Desarrollar la sección de reuniones"],
     ["B03","Desarrollar la sección del equipo",null,null,1],["B04","Desarrollar la sección de productos",null,null,1],
     ["B05","Desarrollar la sección de informes"],["B06","Desarrollar la sección de cierre"],
-    ["B07","Subir documentación"],["B08","Publicar la página"],
+    ["B07","Subir documentación"],["B08","Publicar la página",null,null,1],
     ["C","Diseño"],
     ["C01","Definir paquetes",1,1,1],["C02","Elaborar modelo de datos",2,2],
     ["C03","Elaborar diagrama Decomposition style",2,2],["C04","Elaborar diagrama Uses style",1,2],
     ["C05","Elaborar diagrama de herencias",2,2],["C06","Elaborar diagrama C&C",2,2],
-    ["C07","Elaborar diagrama de despliegue",2],["C08","Detallar las clases"],
-    ["C09","Diseñar clases del caso de uso 2"],["C10","Diseñar secuencia del caso de uso 2"],
-    ["C11","Diseñar clases del caso de uso 4"],["C12","Diseñar secuencia del caso de uso 4"],
-    ["C13","Documentar decisiones iniciales"],["C14","Agrupar diagramas en informe final"],
+    ["C07","Elaborar diagrama de despliegue",2],["C08","Detallar las clases",null,7],
+    ["C09","Diseñar secuencia del caso de uso 2",1,4],["C10","Diseñar secuencia del caso de uso 4",null,1],
+    ["C11","Documentar decisiones de diseño",5],["C12","Agrupar diagramas en informe final",1,1],
+    ["C13","Realizar los mockups de interfaz"],
     ["D","Implementación"],
-    ["D01","Implementar caso de uso 1"],["D02","Implementar caso de uso 2"],
+    ["D01","Implementar caso de uso 1",2],["D02","Implementar caso de uso 2"],
     ["D03","Crear y configurar el repositorio de GitLab",1],["D04","Implementar caso de uso 3"],
     ["D05","Implementar caso de uso 4"],["D06","Integrar los casos de uso"],
     ["D07","Comprobar el funcionamiento de la aplicación"],["D08","Subir y publicar el proyecto"]
@@ -213,9 +213,29 @@ const D = {
       acuerdos:["Estructuración inicial del diagrama 5"]
     },
     {
-      fecha:"06/12/2026 18:00", lugar:"Telemática", asistentes:["Orestes","Iria","Álvaro"],
+      fecha:"07/12/2026 18:00", lugar:"Telemática", asistentes:["Orestes","Iria","Álvaro"],
       asuntos:["Actualización de la situacion del proyecto","Añadir nuevos diagramas"],
       acuerdos:["Sincronización de partes de planificación y diseño","Realización del diagrama 6"]
+    },
+    {
+      fecha:"10/12/2026 12:00", lugar:"Clase de planificación", asistentes:["Orestes","Iria","Álvaro"],
+      asuntos:["Comprobar estado del proyecto","Redirigir proyecto en base a las observaciones"],
+      acuerdos:["Terminar la sección de modelado del diseño en la semana 2","Realizar el diagrama gantt mediante un programa propio","Añadir los mockups como tarea pendiente"]
+    },
+    {
+      fecha:"10/12/2026 18:00", lugar:"Telemático", asistentes:["Iria","Álvaro"],
+      asuntos:["Añadir nuevos diagramas","Comenzar con la documentación de la parte de diseño"],
+      acuerdos:["Completar el diagrama 8.1 y 8.2","Dejar lista una plantilla para la documentación de la parte de diseño"]
+    },
+    {
+      fecha:"16/12/2026 17:00", lugar:"Telemático", asistentes:["Iria","Álvaro"],
+      asuntos:["Añadir nuevos diagramas","Rellenar la parte de diagramas de la documentacion"],
+      acuerdos:["Completar el diagrama 9.1","Continuar con la documentación de la parte de diseño"]
+    },
+    {
+      fecha:"17/12/2026 12:00", lugar:"Clase de planificación", asistentes:["Orestes","Iria","Álvaro"],
+      asuntos:["Actualización de la situacion del proyecto","Revisión de la tabla de tareas"],
+      acuerdos:["Sincronización de partes de planificación y diseño","La planificación requiere revisión en las tareas de diseño"]
     }
   ],
   semanas: [
@@ -229,24 +249,31 @@ const D = {
     },
     {
       n:2, rango:"7/12/2026 - 13/12/2026",
-      incidencias:"",
-      reuniones:[""],
-      completadas:[""],
-      progreso:[""],
-      productos:[""]
+      incidencias:"Retraso inicial casi recuperado, las tareas en  progreso vuelven a estar en la planificación original, salvo diseñar secuencia de los casos de uso 2 y 4.",
+      reuniones:["07/12/2026-18:00, 10/12/2026-12:00, 10/12/2026-18:00"],
+      completadas:["Definir WBS, Crear red de actividades, Documentar tareas asignadas, Estimar costes y comprobar tiempos, Desarrollar el inicio de la web, Desarrollar la sección del equipo, Desarrollar la sección de productos, Elaborar diagrama C&C, Elaborar diagrama de despliegue, Detallar las clases"],
+      progreso:["Elaborar informes semanales, Documentar reuniones, Comprobar objetivos cumplidos, Documentar decisiones de diseño"],
+      productos:["Inicio Web, Estructura de equipo Web, Estructura de productos Web, WBS, Red de actividades, Tareas asignadas, Costes, Tiempos, C&C, Despliegue, Clases detalladas"]
     },
     {
-      n:3, rango:"14/12/2026 - 18/12/2026",
-      incidencias:"",
-      reuniones:[""],
-      completadas:[""],
+      n:3, rango:"14/12/2026 - 20/12/2026",
+      incidencias:"Proyecto completado a tiempo y trabajo enviado a los profesores responsables de la asignatura.",
+      reuniones:["16/12/2026-17:00, 17/12/2026-12:00"],
+      completadas:["Identificar riesgos y conflictos, Comprobar objetivos cumplidos, Elaborar informes semanales, Documentar reuniones, Elaborar informe del proyecto, Desarrollar la sección de reuniones, Desarrollar la sección de informes, Desarrollar la sección de cierre, Subir documentación, Publicar la página, Documentar decisiones de diseño, Diseñar secuencia del caso de uso 2, Diseñar secuencia del caso de uso 4, Agrupar diagramas en informe final, Realizar los mockups de interfaz, Implementar caso de uso 1, Implementar caso de uso 2, Implementar caso de uso 3, Implementar caso de uso 4, Integrar los casos de uso, Comprobar el funcionamiento de la aplicación, Subir y publicar el proyecto"],
       progreso:[""],
-      productos:[""]    
+      productos:["Reuniones Web, Informe de desarrollo Web, Cierre de proyecto Web, Documentación de reuniones, Informe semanal, Riesgos y conflictos, Cumplimiento de objetivos, Mockups de interfaz, Secuencia 1, Secuencia 2, Implementación de caso de uso 1, Implementación de caso de uso 2, Implementación de caso de uso 3, Implementación de caso de uso 4, GitLab"]    
     }
   ],
   riesgos: [
     // tipo: "Riesgo" | "Conflicto"; prob/impacto: 1 (bajo) a 5 (alto); estado: "Abierto" | "Mitigado" | "Materializado" | "Cerrado"
-    {id:"R01", tipo:"Riesgo", desc:"Falta de material y de tiempo de los miembros", semana:1, prob:4, impacto:3, estado:"Materializado", respuesta:"", responsable:""}
+    {id:"R01", tipo:"Riesgo", desc:"Falta de material y de tiempo de los miembros", semana:1, prob:4, impacto:3, estado:"Materializado", respuesta:"Redistribuir tareas y priorizar las que bloquean a otras", responsable:"Planificador"},
+    {id:"R02", tipo:"Riesgo", desc:"Retraso en el diseño de los casos de uso 2 y 4", semana:2, prob:3, impacto:4, estado:"Materializado", respuesta:"Completar su diseño antes de empezar a implementarlos", responsable:"Diseñador"},
+    {id:"R03", tipo:"Riesgo", desc:"Sobrecarga del codificador, que acumula la implementación al final", semana:2, prob:4, impacto:4, estado:"Materializado", respuesta:"Adelantar la web y recibir apoyo de otros miembros", responsable:"Planificador"},
+    {id:"R04", tipo:"Riesgo", desc:"Errores al integrar los casos de uso", semana:3, prob:3, impacto:4, estado:"Mitigado", respuesta:"Integrar de forma incremental y probar cada caso de uso", responsable:"Codificador"},
+    {id:"R05", tipo:"Riesgo", desc:"Incoherencias entre los diagramas de diseño y el código", semana:3, prob:3, impacto:3, estado:"Mitigado", respuesta:"Revisar los diagramas tras la implementación", responsable:"Diseñador"},
+    {id:"R06", tipo:"Riesgo", desc:"Pérdida o sobrescritura de trabajo en GitLab", semana:1, prob:2, impacto:4, estado:"Mitigado", respuesta:"Subir cambios con frecuencia", responsable:"Codificador"},
+    {id:"R07", tipo:"Riesgo", desc:"Documentación desactualizada respecto al avance real", semana:2, prob:3, impacto:2, estado:"Mitigado", respuesta:"Actualizar la documentación después de cada reunión", responsable:"Documentador"},
+    {id:"C01", tipo:"Conflicto", desc:"Dificultad para coincidir en las reuniones por los horarios", semana:1, prob:3, impacto:2, estado:"Mitigado", respuesta:"Fijar horarios con antelación y compartir un resumen", responsable:"Planificador"}
   ],
   costes: {
     tarifa: 15,   // €/hora asignada a cada miembro (ajusta y justifica en el informe)
@@ -353,7 +380,7 @@ add("cierre", "4. Cierre del proyecto", [["costes","Informe de costes"],["objeti
   <p><label>Tarifa por hora (€) <input id="rate" type="number" min="0" step="0.5" value="${D.costes.tarifa}"></label></p>
   <div id="costTbl"></div>
   <h4>Recursos materiales</h4>
-  ${D.costes.materiales.length ? tbl(["Concepto",{t:"Coste",n:1}], matRows()) : "<p>Sin costes materiales registrados todavía (licencias, hardware, hosting…).</p>"}
+  ${D.costes.materiales.length ? tbl(["Concepto",{t:"Coste",n:1}], matRows()) : "<p>Dado que es un proyecto académico, no han habido costes materiales. Sin embargo, en un proyecto profesional habría que comprobar el coste de licencias que puedan ser necesarias para el desarrollo y despliegue de la aplicación.</p>"}
   <h3 id="objetivos">Cumplimiento de objetivos</h3>
   <p>${objetivosRows} tareas planificadas · ${Object.keys(done).length} marcadas como completadas en los informes semanales.</p>
   ${informe(D.informes.cierre)}`);
