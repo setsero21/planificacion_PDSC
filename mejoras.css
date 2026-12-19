@@ -28,6 +28,20 @@ details[open]>summary::after{content:"–"}
 .bar{height:10px}
 .rep{border-radius:0 6px 6px 0}
 ul.tags li{border:1px solid var(--line)}
+.tiles{display:none}
+
+@media print{
+  /* Títulos y tabla de hitos viajan con sus figuras apaisadas */
+  #productos > h2, #pbs, #red, #red ~ .tw { page: wide; }
+
+  /* Diagramas anchos: se oculta el visor y se imprimen los trozos ampliados */
+  #fig1 .vw, #fig4 .vw { display: none; }
+  #fig1 .tiles, #fig4 .tiles { display: block; }
+  #fig1, #fig4 { break-inside: auto; }
+  .vbar { break-after: avoid; }
+  .tile { overflow: hidden; break-inside: avoid; margin-bottom: 3mm; border-bottom: .3pt dashed #999; }
+  .tile img { display: block; max-width: none; max-height: none; }
+}
 @media (max-width:820px){main{padding:1.25rem 1rem}#inicio{padding:1rem}h2{margin-top:3rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{

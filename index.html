@@ -451,6 +451,17 @@ function initViewer(fig){
   new ResizeObserver(()=>{if(fitted) doFit()}).observe(vw);
 }
 document.querySelectorAll("figure.viz").forEach(initViewer);
+/* Impresión: diagramas muy anchos partidos en trozos ampliados */
+const escala = { fig1: 2, fig4: 1.8 };   // 2 = el doble de grande
+Object.entries(escala).forEach(([id, s]) => {
+  const fig = document.getElementById(id), img = fig && fig.querySelector(".st");
+  if (!img) return;
+  const t = document.createElement("div"); t.className = "tiles";
+  for (let i = 0; i < Math.ceil(s); i++)
+    t.insertAdjacentHTML("beforeend",
+      `<div class="tile"><img src="${esc(img.getAttribute("src"))}" alt="" style="width:${s*100}%;margin-left:-${i*100}%"></div>`);
+  fig.append(t);
+});
 
 /* Al imprimir, abre todos los desplegables */
 addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
