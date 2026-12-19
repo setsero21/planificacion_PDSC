@@ -39,33 +39,34 @@ ul.tags li{border:1px solid var(--line)}
   summary::after{content:""}
 }
 .tiles{display:none}
-
 @page { size: A4; margin: 14mm 12mm; }
+@page wide { size: A4 landscape; margin: 8mm 10mm; }
 
 @media print {
   nav, .viz .vbar span, figcaption { display: none !important; }
   .layout { display: block; }
   main { max-width: none; padding: 0; }
   body { font-size: 10.5pt; background: #fff; }
-
   h2 { break-before: page; margin-top: 0; }
   h2, h3, h4, .vbar { break-after: avoid; }
+  h3 { margin: 0 0 2mm; }
   p { orphans: 3; widows: 3; }
 
-  figure { break-inside: avoid; }
-  .viz .vw { height: auto; overflow: visible; border: 0; }
-  .viz .st {
-    position: static; transform: none !important;
-    width: auto !important; max-width: 100% !important;
-    max-height: 225mm; margin: 0 auto;
-  }
+  .pw { page: wide; }               /* página apaisada: título + figura juntos */
+  .keep { break-inside: avoid; }
 
-  /* Diagramas muy anchos: trozos ampliados */
-  #fig1 .vw, #fig4 .vw { display: none; }
-  #fig1 .tiles, #fig4 .tiles { display: block; }
-  #fig1, #fig4 { break-inside: auto; }
-  .tile { overflow: hidden; break-inside: avoid; margin-bottom: 2mm; border-bottom: .3pt dashed #999; }
-  .tile img { display: block; max-width: none !important; max-height: none !important; }
+  figure { break-inside: avoid; box-shadow: none; }
+  .viz { padding: 0; border: 0; margin: 0; }
+  .viz .vbar { margin-bottom: 1mm; }
+  .viz .vw { height: auto; overflow: visible; border: 0; }
+  .viz .st { position: static; transform: none !important; width: auto !important;
+             max-width: 100% !important; max-height: 225mm; margin: 0 auto; }
+
+  .viz.cut .vw { display: none; }
+  .viz.cut .tiles { display: block; }
+  .viz.cut { break-inside: auto; }
+  .tile { overflow: hidden; break-inside: avoid; border-bottom: .3pt dashed #999; }
+  .tile img { display: block; max-width: none !important; max-height: none !important; border-radius: 0; }
 
   tr, .rep, details, summary { break-inside: avoid; }
   thead { display: table-header-group; }
@@ -73,7 +74,7 @@ ul.tags li{border:1px solid var(--line)}
   .d { font-size: 8.5pt; }
   .d th, .d td { padding: .25rem .4rem; }
   .d thead th { position: static; box-shadow: none; }
-
+  .tw { max-height: none; overflow: visible; box-shadow: none; }
   .rep { break-inside: auto; }
   .rep small { display: block; break-after: avoid; }
 

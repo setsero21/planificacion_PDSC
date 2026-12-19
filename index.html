@@ -71,7 +71,7 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 @media (max-width:820px){.viz .vw{height:60vh}}
 @media print{.viz .vbar span{display:none}.viz .vw{height:auto;overflow:visible;border:0}.viz .st{position:static;transform:none!important;width:auto!important;max-width:100%!important}}
 </style>
-<link rel="stylesheet" href="mejoras.css?v=5">
+<link rel="stylesheet" href="mejoras.css?v=6">
 </head>
 <body>
 <div class="layout">
@@ -315,12 +315,15 @@ add("inicio", "Inicio", [], `
 const figs = D.figuras.map((g,i) => `<figure class="viz" id="fig${i}"><div class="vbar"><b>${esc(g.t)}</b><span><button type="button" data-a="out" aria-label="Alejar">−</button><button type="button" data-a="in" aria-label="Acercar">+</button><button type="button" data-a="fit">Ajustar</button><button type="button" data-a="one">100 %</button><button type="button" data-a="full">Pantalla completa</button></span></div><div class="vw" tabindex="0" role="img" aria-label="${esc(g.t)}"><img class="st" src="${esc(g.f)}" alt="${esc(g.t)}" draggable="false"></div><figcaption>Arrastra para moverte · Ctrl + rueda, pellizco o botones para ampliar · doble clic acerca</figcaption></figure>`);
 const secs1 = [["pbs","PBS de alto nivel y completo"],["pfd","Flujo de productos"],["wbs","Estructura de trabajo"],["red","Red de actividades e hitos"],["gantt","Diagrama de Gantt"]];
 add("productos", "1. Estructura de productos y de trabajo", secs1, `
-  <h2>1. Estructura de productos y de trabajo del proyecto</h2>
-  <h3 id="pbs">Estructura de descomposición de producto</h3>${figs[0]}${figs[1]}
+  <div class="pw">
+    <h2>1. Estructura de productos y de trabajo del proyecto</h2>
+    <h3 id="pbs">Estructura de descomposición de producto</h3>${figs[0]}
+  </div>
+  <div class="pw">${figs[1]}</div>
   <h3 id="pfd">Diagrama de flujo de productos</h3>${figs[2]}
   <h3 id="wbs">Estructura de trabajo</h3>${figs[3]}
   <h3 id="red">Red de actividades e hitos</h3>${figs[4]}
-  ${D.hitos.length ? tbl(["Hito","Fecha","Estado"], D.hitos.map(h=>`<tr><td>${esc(h.nombre)}</td><td>${esc(h.fecha)}</td><td>${esc(h.estado)}</td></tr>`)) : "<p>Hitos pendientes de definir.</p>"}
+  ${D.hitos.length ? `<div class="keep">${tbl(["Hito","Fecha","Estado"], D.hitos.map(h=>`<tr><td>${esc(h.nombre)}</td><td>${esc(h.fecha)}</td><td>${esc(h.estado)}</td></tr>`))}</div>` : "<p>Hitos pendientes de definir.</p>"}
   <h3 id="gantt">Diagrama de Gantt</h3>
   ${figs[5]}
   ${informe(D.informes.producto)}`);
@@ -451,14 +454,18 @@ function initViewer(fig){
   new ResizeObserver(()=>{if(fitted) doFit()}).observe(vw);
 }
 document.querySelectorAll("figure.viz").forEach(initViewer);
-const escala = { fig1: 3, fig4: 3 };
-Object.entries(escala).forEach(([id, s]) => {
+const cortes = { fig0: 1.6, fig1: 2, fig4: 4 };   // nº de veces que se amplía
+Object.entries(cortes).forEach(([id, s]) => {
   const fig = document.getElementById(id), img = fig && fig.querySelector(".st");
   if (!img) return;
+  fig.classList.add("cut");
   const t = document.createElement("div"); t.className = "tiles";
-  for (let i = 0; i < s; i++)
+  const n = Math.ceil(s);
+  for (let i = 0; i < n; i++) {
+    const off = (i < n - 1) ? i : (s - 1);   // el último trozo termina en el borde derecho
     t.insertAdjacentHTML("beforeend",
-      `<div class="tile"><img src="${esc(img.getAttribute("src"))}" alt="" style="width:${s*100}%;margin-left:-${i*100}%"></div>`);
+      `<div class="tile"><img src="${esc(img.getAttribute("src"))}" alt="" style="width:${s*100}%;margin-left:-${off*100}%"></div>`);
+  }
   fig.append(t);
 });
 
