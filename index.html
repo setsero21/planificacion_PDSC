@@ -59,7 +59,6 @@ input[type=number]{font:inherit;width:6rem;padding:.25rem .4rem;border:1px solid
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (max-width:820px){.layout{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
 @media print{nav{display:none}.layout{display:block}main{max-width:none;padding:0}h2{break-before:page}figure,.tw,details{break-inside:avoid}details>*{display:block}}
-/* Visor de diagramas (en línea, para que no dependa de mejoras.css) */
 .viz .vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem}
 .viz .vbar span{display:flex;flex-wrap:wrap;gap:.3rem}
 .viz .vbar button{font:inherit;font-size:.85rem;min-width:2.2rem;padding:.3rem .7rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
@@ -85,20 +84,19 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 </div>
 
 <script>
-/* ============================================================
-   DATOS — edita solo este bloque. El resto de la página se genera sola.
-   ============================================================ */
+/* =====
+   DATOS 
+   ===== */
 const D = {
   meta: {
     titulo: "Documentación de planificación y gestión del proyecto de la asignatura PDSC Curso 2025-26. Grado en Informática - UVA.",
     equipo: "Grupo 4",                 
     componentes: ["Orestes", "Iria", "Álvaro"],
-    version: "0.7",
-    fecha: "22/12/2026",                   
+    version: "1.0",
+    fecha: "20/12/2026",                   
     url: "https://gitlab.inf.uva.es/alvmiel/pdsc-g04",
     resumen: "Este documento contiene la información referente a los contenidos de planificación y gestión de proyectos de la práctica presentada para la asignatura “Planificación y Diseño de Sistemas Computacionales” en el curso 2025-2026 del Grado en Ingeniería Informática Mención Computación por el grupo 4."
   },
-  // Imágenes: copia los PNG en la carpeta img/ con estos nombres (o cambia el nombre aquí)
   figuras: [
     {f:"img/pbs-alto-nivel.png", t:"PBS de alto nivel"},
     {f:"img/pbs-completo.png",   t:"PBS completo"},
@@ -110,39 +108,39 @@ const D = {
   hitos: [
     // Leídos de la red de actividades. Añade la fecha prevista de cada uno.
     {nombre:"H1 · Planificación del alcance definida", fecha:"07/12/2026", estado:"Cumplido"},
-    {nombre:"H2 · Documentación de planificación completada", fecha:"", estado:"Pendiente"},
-    {nombre:"H3 · Web de planificación completada", fecha:"", estado:"Pendiente"},
-    {nombre:"H4 · Modelado de diseño completado", fecha:"", estado:"Pendiente"},
+    {nombre:"H2 · Documentación de planificación completada", fecha:"19/12/2026", estado:"Cumplido"},
+    {nombre:"H3 · Web de planificación completada", fecha:"19/12/2026", estado:"Cumplido"},
+    {nombre:"H4 · Modelado de diseño completado", fecha:"16/12/2026", estado:"Cumplido"},
     {nombre:"H5 · Entorno de trabajo preparado", fecha:"30/11/2026", estado:"Cumplido"},
-    {nombre:"H6 · Casos de uso implementados", fecha:"", estado:"Pendiente"},
-    {nombre:"H7 · Aplicación integrada y comprobada", fecha:"", estado:"Pendiente"},
-    {nombre:"H8 · Proyecto PistaLibre completado", fecha:"", estado:"Pendiente"}
+    {nombre:"H6 · Casos de uso implementados", fecha:"18/12/2026", estado:"Cumplido"},
+    {nombre:"H7 · Aplicación integrada y comprobada", fecha:"19/12/2026", estado:"Cumplido"},
+    {nombre:"H8 · Proyecto PistaLibre completado", fecha:"19/12/2026", estado:"Cumplido"}
   ],
-  informes: {   // máx. 500 palabras cada uno
-    producto: "",
-    equipo: "",
-    trabajo: "",
-    cierre: ""
+  informes: {
+    producto: "Este informe se subdivide en estructura de productos, estructura de equipo, informe de desarrollo y cierre del proyecto. El PBS de alto nivel divide el proyecto en dos ramas: Planificación, con la web y el informe, y Diseño, con la documentación de diseño, el modelado, la aplicación y GitLab. Demás, el PBS completo se subdivide hasta productos hoja. Después, el PFD ordena esos productos según sus dependencias. En la planificación, el PBS alimenta al WBS y a la red de actividades, y de ellos dependen las tareas asignadas, los costes, los tiempos y el cierre. En el diseño, los diagramas de sistema y el informe de decisiones preceden al modelado y a la implementación. Para las tareas, el WBS agrupa las 43 en cuatro paquetes: documentación de planificación, web, diseño y aplicación con GitLab. La red de actividades añade precedencias, esfuerzo y rol, y fija ocho hitos cuyo objetivo es comprobar el progreso del proyecto. Su ruta crítica atraviesa el modelado de diseño, la implementación y la integración, y termina en la publicación de la web y el cierre, marcando las tareas que más afectan a la duración máxima del proyecto. El diagrama de Gantt se desarrolló al inicio de la planificación para obtener una estimación de las tareas, con 48 horas de duración total: 13 en la primera semana, 7 en la segunda y 28 en la tercera. Esa concentración en la última semana es la principal debilidad del plan. Al final, debido a retrasos en ciertas secciones y la capacidad de adelantar otras, el cumplimiento de hitos difiere con las fechas predichas en el diagrama.",
+    equipo: "El equipo está formado por tres integrantes con perfiles complementarios. Orestes destaca en organización, compromiso y desarrollo web; y por tanto asumió el rol de planificador. Iria destaca en mediación y comunicación, y por ello asumió el de diseñadora. Álvaro destaca en Java y administración de sistemas, de tal forma que asumió el de codificador. Los tres compartimos el rol de documentador para que las actas y los informes no recayeran en una sola persona, y de esa forma poder documentar según íbamos avanzando en las tareas de cada sección. Asignamos los roles según las habilidades técnicas y sociales que cada uno declaró, y el esfuerzo quedó equilibrado: 37 horas para Álvaro, 37 para Iria y 36 para Orestes, 110 en total. Los roles no fueron rígidos. Como la implementación dependía de que el diseño estuviera terminado, el codificador tenía poco trabajo al principio y mucho al final. Para evitar bloqueos, los integrantes cubrieron tareas de otros roles. De acuerdo con el reparto de horas, Orestes asumió el desarrollo de la web de planificación, donde tiene más experiencia; y Álvaro apoyó a Iria en varios diagramas de diseño. Lo registramos como medida de mitigación en la sección de riesgos, debido a ser un equipo reducido. La mayor dificultad fue la disponibilidad. Los horarios cambiaban cada ronda y el estrés declarado variaba entre 2 y 5. De las diez reuniones, Iria asistió a todas, Álvaro a nueve y Orestes a cinco, ya que este último no se encargaba de la sección de diseño y por tanto no asistía a reuniones solo centradas en coordinar el diseño del proyecto. Varias de estas sesiones de diseño se hicieron de forma telemática. Para compensarlo, fijamos los horarios con antelación y compartimos un resumen tras cada reunión.",
+    trabajo: "El trabajo se desarrolló en tres semanas con diez reuniones, cinco de ellas telemáticas por parejas. La primera semana, del 30 de noviembre al 6 de diciembre, estuvo marcada por un retraso general: faltaba material para comenzar antes y los miembros disponían de poco tiempo. En la primera semana de trabajo; definimos el PBS, el PFD, los roles y la plantilla de Excel, creamos el repositorio y elaboramos los primeros diagramas de diseño. En la segunda semana recuperamos casi todo el retraso: completamos el WBS y la red de actividades, estimamos costes y tiempos, iniciamos la web y terminamos los diagramas C&C y de despliegue y las clases detalladas. Solo quedaron pendientes los diseños de secuencia de los casos de uso 2 y 4. En la tercera semana cerramos el proyecto: completamos ese diseño faltante, los mockups (que se habían retrasado con respecto a su programación original por no estar en el camino crítico de actividades), los cuatro casos de uso, su integración y las pruebas, y publicamos la web y la documentación. Registramos ocho incidencias: siete riesgos y un conflicto. Tres se materializaron (falta de tiempo, retraso en los casos de uso 2 y 4 y sobrecarga del codificador) y cinco se mitigaron con medidas como integrar de forma incremental, subir cambios con frecuencia y actualizar la documentación tras cada reunión. La sobrecarga del codificador se resolvió con la adaptación de roles: otros miembros asumieron tareas de web. Las reuniones de la clase de planificación, el 10 y el 17 de diciembre, sirvieron para redirigir el proyecto y revisar la tabla de tareas. Lo más útil fue sincronizar de forma continua la planificación y el diseño.",
+    cierre: "A la hora del cierre, el proyecto ha supuesto 110 horas de esfuerzo entre los tres integrantes. Con la tarifa simulada de 15 euros por hora equivalen a 1.650 euros de coste de personal. Al tratarse de un proyecto académico no hubo costes materiales, aunque en un entorno profesional habría que añadir las licencias necesarias para el desarrollo y el despliegue. Esas 110 horas son esfuerzo acumulado de las tres personas. Las 48 horas del Gantt son la duración del calendario con un trabajador por rol, así que no son comparables. Según los informes semanales, las 43 tareas planificadas se completaron y los ocho hitos se cumplieron, el último el 19 de diciembre. Entregamos el 20 de diciembre. Hubo desviaciones: la primera semana arrancó con retraso, el WBS y la red de actividades se terminaron en la segunda semana, el diseño de los casos de uso 2 y 4 se completó más tarde de lo previsto y la implementación se concentró al final. Recuperamos la planificación en la segunda semana y la entrega no se vio afectada. Entre las lecciones aprendidas destacamos cuatro. Estimar con más margen las tareas de diseño ya que pueden crear dependencias entre sí, repartir la implementación y la carga entre roles desde el principio, acordar los horarios de reunión al inicio, y mantener la documentación actualizada tras cada sesión. Valoramos positivamente el repositorio en GitLab, los diagramas en Visual Paradigm y la decisión de definir primero los productos y después el trabajo. Al final, conseguimos desarrollar el proyecto completo y cumplir con una planificación, aunque hubieran contratiempos en el camino. Esto nos ha ayudado a ver lo importante que es realizar y seguir un plan, ya que posiblemente no habríamos terminado el proyecto a tiempo sin ella. \n\nPor último, declaramos el uso de IA en la parte de planificación para obtener un esqueleto inicial de la página de planificación, y la obtención de scripts de código Python para la generación del diagrama de la red de actividades y de Gantt; ya que nos parecía que podíamos obtener mejores resultados con esas herramientas propias, de igual forma los datos con los que se han generado esos diagramas se han obtenido de datasets generados a mano con las tareas, roles y duraciones."
   },
   integrantes: [
     {
       id:"Orestes Sancho López", alias:"Orestes", correo:"orestes.sancho23@estudiantes.uva.es", rol:"Planificador, documentador",
-      disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-15", ""],
-      estres:[5,2,null],               
+      disponibilidad:["L 18-20, J 10-13, V 17-21, D 14-17", "L 11-14, 16-19, X 12-15, J 12-13, J 15-16", "L 12-13, J 18-20, S 19-21"],
+      estres:[5,2,4],               
       tec:{Reporting:4, Java:3, JavaScript:4, "SysOP-Linux":1, "Web-dev":5},
       soc:{Comunicador:1, Mediador:3, Organizador:5, Conseguidor:1, "Crítico":4, Iniciador:2, Compromiso:5}
     },
     {
       id:"Iria Ramos Prados", alias:"Iria", correo:"iria.ramos22@estudiantes.uva.es", rol:"Diseñador, documentador",
-      disponibilidad:["L 18-20, J 10-13, V 9-11, S 12-14, S 20:30-21:30", "L 13-14, L 18-20", ""],
+      disponibilidad:["L 18-20, J 10-13, V 9-11, S 12-14, S 20:30-21:30", "L 13-14, L 18-20", "X 11-12, X 17-21, J 10-11, V 9-14, V 16-18, S 12-14, S 16-18"],
       estres:[4,4,null],               
       tec:{Reporting:4, Java:3, JavaScript:1, "SysOP-Linux":2, "Web-dev":3},
       soc:{Comunicador:4, Mediador:5, Organizador:4, Conseguidor:2, "Crítico":3, Iniciador:2, Compromiso:4}
     },
     {
       id:"Álvaro Mielgo Martín", alias:"Álvaro", correo:"alvaro.mielg22@estudiantes.uva.es", rol:"Codificador, documentador",
-      disponibilidad:["L 18-20, M 11-12, J 12-13, V 9-11, S 12:30-13:30, S 19:30-21:30, D 17-19", "L 18-20, X 11-13", ""],
-      estres:[3,4,null],               
+      disponibilidad:["L 18-20, M 11-12, J 12-13, V 9-11, S 12:30-13:30, S 19:30-21:30, D 17-19", "L 18-20 X 11-13 J 16-18", "X 11-12, X 17-21, J 11-13, J 16-22, V 17-20, S 12-14, S 16-18"],
+      estres:[3,4,4],               
       tec:{Reporting:2, Java:4, JavaScript:3, "SysOP-Linux":5, "Web-dev":3},
       soc:{Comunicador:3, Mediador:2, Organizador:2, Conseguidor:4, "Crítico":5, Iniciador:3, Compromiso:4}
     }
@@ -161,27 +159,27 @@ const D = {
     ["A03","Definir PFD",null,null,3],["A04","Definir WBS",null,null,3],
     ["A05","Crear red de actividades",null,null,2],["A06","Rellenar plantilla de Excel",1,1,2],
     ["A07","Especificar roles de los miembros",null,null,1],["A08","Documentar tareas asignadas",null,null,2],
-    ["A09","Estimar costes y comprobar tiempos",null,null,2],["A10","Identificar riesgos y conflictos"],
-    ["A11","Comprobar objetivos cumplidos"],["A12","Elaborar informes semanales",null,null,3],
-    ["A13","Documentar reuniones",1,1,2],["A14","Elaborar informe del proyecto"],
+    ["A09","Estimar costes y comprobar tiempos",null,null,2],["A10","Identificar riesgos y conflictos",null,null,1],
+    ["A11","Comprobar objetivos cumplidos",null,null,1],["A12","Elaborar informes semanales",null,null,3],
+    ["A13","Documentar reuniones",1,1,2],["A14","Elaborar informe del proyecto",null,null,1],
     ["B","Portal web"],
-    ["B01","Desarrollar el inicio de la web",null,null,1],["B02","Desarrollar la sección de reuniones"],
+    ["B01","Desarrollar el inicio de la web",null,null,1],["B02","Desarrollar la sección de reuniones",null,null,1],
     ["B03","Desarrollar la sección del equipo",null,null,1],["B04","Desarrollar la sección de productos",null,null,1],
-    ["B05","Desarrollar la sección de informes"],["B06","Desarrollar la sección de cierre"],
-    ["B07","Subir documentación"],["B08","Publicar la página",null,null,1],
+    ["B05","Desarrollar la sección de informes",null,null,1],["B06","Desarrollar la sección de cierre",null,null,1],
+    ["B07","Subir documentación",null,null,1],["B08","Publicar la página",null,null,1],
     ["C","Diseño"],
     ["C01","Definir paquetes",1,1,1],["C02","Elaborar modelo de datos",2,2],
     ["C03","Elaborar diagrama Decomposition style",2,2],["C04","Elaborar diagrama Uses style",1,2],
     ["C05","Elaborar diagrama de herencias",2,2],["C06","Elaborar diagrama C&C",2,2],
     ["C07","Elaborar diagrama de despliegue",2],["C08","Detallar las clases",null,7],
-    ["C09","Diseñar secuencia del caso de uso 2",1,4],["C10","Diseñar secuencia del caso de uso 4",null,1],
-    ["C11","Documentar decisiones de diseño",5],["C12","Agrupar diagramas en informe final",1,1],
-    ["C13","Realizar los mockups de interfaz"],
+    ["C09","Diseñar secuencia del caso de uso 2",1,4],["C10","Diseñar secuencia del caso de uso 4",2,4],
+    ["C11","Documentar decisiones de diseño",5],["C12","Agrupar diagramas en informe final",3,3],
+    ["C13","Realizar los mockups de interfaz",2,1],
     ["D","Implementación"],
-    ["D01","Implementar caso de uso 1",2],["D02","Implementar caso de uso 2"],
-    ["D03","Crear y configurar el repositorio de GitLab",1],["D04","Implementar caso de uso 3"],
-    ["D05","Implementar caso de uso 4"],["D06","Integrar los casos de uso"],
-    ["D07","Comprobar el funcionamiento de la aplicación"],["D08","Subir y publicar el proyecto"]
+    ["D01","Implementar caso de uso 1",2],["D02","Implementar caso de uso 2",2],
+    ["D03","Crear y configurar el repositorio de GitLab",1],["D04","Implementar caso de uso 3",1,1],
+    ["D05","Implementar caso de uso 4",1,1],["D06","Integrar los casos de uso",1,2],
+    ["D07","Comprobar el funcionamiento de la aplicación",1,1],["D08","Subir y publicar el proyecto",1]
   ],
   reuniones: [
     {
@@ -240,7 +238,7 @@ const D = {
       n:1, rango:"30/11/2026 – 6/12/2026",
       incidencias:"Retraso general del proyecto por ausencia de material y falta de tiempo de los miembros del equipo.",
       reuniones:["30/11/2026 18:00","03/12/2026 10:00","04/12/2026 09:00","05/12/2026 12:30","05/12/2026 20:30"],
-      completadas:["Definir PBS de alto nivel","Definir PBS completo","Definir PFD","Definir WBS","Crear red de actividades","Rellenar la plantilla de Excel","Especificar roles de los miembros","Definir paquetes","Elaborar diagrama Decomposition style","Elaborar diagrama Uses style","Elaborar diagrama de herencias","Elaborar modelo de datos","Crear y configurar el repositorio"],
+      completadas:["Definir PBS de alto nivel","Definir PBS completo","Definir PFD","Rellenar la plantilla de Excel","Especificar roles de los miembros","Definir paquetes","Elaborar diagrama Decomposition style","Elaborar diagrama Uses style","Elaborar diagrama de herencias","Elaborar modelo de datos","Crear y configurar el repositorio"],
       progreso:["Documentar tareas asignadas","Elaborar informes semanales","Documentar reuniones"],
       productos:["PBS alto nivel","PBS completo","PFD","WBS","Red de actividades","Excel del equipo","Roles","Diagrama de paquetes","Diagrama de Decomposition","Diagrama de Uses","Diagrama de Inheritance","Diagrama del modelo de datos"]
     },
@@ -273,9 +271,8 @@ const D = {
     {id:"C01", tipo:"Conflicto", desc:"Dificultad para coincidir en las reuniones por los horarios", semana:1, prob:3, impacto:2, estado:"Mitigado", respuesta:"Fijar horarios con antelación y compartir un resumen", responsable:"Planificador"}
   ],
   costes: {
-    tarifa: 15,   // €/hora asignada a cada miembro (ajusta y justifica en el informe)
+    tarifa: 15,
     materiales: [
-      // {concepto:"Licencias de software", coste:0}
     ]
   }
 };
@@ -285,7 +282,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const li = a => a.length ? `<ul class="tags">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "<p>—</p>";
 const tbl = (head, rows, foot) => `<div class="tw"><table class="d"><thead><tr>${head.map(h=>`<th class="${h.n?'n':''}">${esc(h.t??h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>${foot?`<tfoot>${foot}</tfoot>`:""}</table></div>`;
-const informe = t => t ? `<div class="rep"><small>Informe razonado (máx. 500 palabras)</small><p>${esc(t)}</p></div>` : `<div class="rep"><small>Informe razonado (máx. 500 palabras)</small><p>Pendiente de redactar.</p></div>`;
+const informe = t => {
+  const cuerpo = t
+    ? t.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")
+    : "<p>Pendiente de redactar.</p>";
+  return `<div class="rep"><small>Informe razonado (máx. 500 palabras)</small>${cuerpo}</div>`;
+};
 const members = D.integrantes.map(m => m.id);
 const sumCol = i => D.tareas.reduce((s, t) => s + (t.length > 2 ? (t[2+i] || 0) : 0), 0);
 const totals = members.length ? [0,1,2].map(sumCol) : [0,0,0];
@@ -374,6 +376,7 @@ const objetivosRows = D.tareas.filter(t=>t.length>2).length;
 add("cierre", "4. Cierre del proyecto", [["costes","Informe de costes"],["objetivos","Cumplimiento de objetivos"]], `
   <h2>4. Cierre del proyecto</h2>
   <h3 id="costes">Informe de costes</h3>
+  <h4>Tarifas ajustables para simular un salario por hora</h4>
   <p><label>Tarifa por hora (€) <input id="rate" type="number" min="0" step="0.5" value="${D.costes.tarifa}"></label></p>
   <div id="costTbl"></div>
   <h4>Recursos materiales</h4>
@@ -391,8 +394,9 @@ function costes(){
   const r = parseFloat($("#rate").value) || 0;
   const mat = D.costes.materiales.reduce((s,m)=>s+m.coste,0);
   const f = x => x.toFixed(2).replace(".", ",") + " €";
+  const nombres = ["Álvaro", "Iria", "Orestes"];
   $("#costTbl").innerHTML = tbl(["Integrante",{t:"Horas",n:1},{t:"Coste personal",n:1}],
-    [0,1,2].map(i=>`<tr><td>M${i+1}</td><td class="n">${totals[i]}</td><td class="n">${f(totals[i]*r)}</td></tr>`),
+    [0,1,2].map(i=>`<tr><td>${nombres[i]}</td><td class="n">${totals[i]}</td><td class="n">${f(totals[i]*r)}</td></tr>`),
     `<tr><td>Personal</td><td class="n">${totH}</td><td class="n">${f(totH*r)}</td></tr>
      <tr><td>Materiales</td><td></td><td class="n">${f(mat)}</td></tr>
      <tr><td>Total del proyecto</td><td class="n">${totH} h</td><td class="n">${f(totH*r+mat)}</td></tr>`);
