@@ -71,7 +71,7 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 @media (max-width:820px){.viz .vw{height:60vh}}
 @media print{.viz .vbar span{display:none}.viz .vw{height:auto;overflow:visible;border:0}.viz .st{position:static;transform:none!important;width:auto!important;max-width:100%!important}}
 </style>
-<link rel="stylesheet" href="mejoras.css?v=6">
+<link rel="stylesheet" href="mejoras.css?v=7">
 </head>
 <body>
 <div class="layout">
@@ -309,7 +309,9 @@ add("inicio", "Inicio", [], `
    <tr><th>Fecha de entrega</th><td>${esc(D.meta.fecha)}</td></tr>
    <tr><th>URL</th><td><a href="${esc(D.meta.url)}">${esc(D.meta.url)}</a></td></tr>
    <tr><th>Resumen</th><td>${esc(D.meta.resumen)}</td></tr>
-  </tbody></table>`);
+  </tbody></table>
+  <p class="aviso-pdf"><b>Recomendamos consultar la versión web de este documento:</b> los diagramas (PBS, PFD, WBS, red de actividades y Gantt) se pueden ampliar y recorrer con zoom, y en el PDF algunos quedan en letra pequeña o cortados. <a href="https://setsero21.github.io/planificacion_PDSC/">https://setsero21.github.io/planificacion_PDSC/</a></p>`);
+  
 
 /* 1. Productos */
 const figs = D.figuras.map((g,i) => `<figure class="viz" id="fig${i}"><div class="vbar"><b>${esc(g.t)}</b><span><button type="button" data-a="out" aria-label="Alejar">−</button><button type="button" data-a="in" aria-label="Acercar">+</button><button type="button" data-a="fit">Ajustar</button><button type="button" data-a="one">100 %</button><button type="button" data-a="full">Pantalla completa</button></span></div><div class="vw" tabindex="0" role="img" aria-label="${esc(g.t)}"><img class="st" src="${esc(g.f)}" alt="${esc(g.t)}" draggable="false"></div><figcaption>Arrastra para moverte · Ctrl + rueda, pellizco o botones para ampliar · doble clic acerca</figcaption></figure>`);
