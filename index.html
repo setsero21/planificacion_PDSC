@@ -71,7 +71,7 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 @media (max-width:820px){.viz .vw{height:60vh}}
 @media print{.viz .vbar span{display:none}.viz .vw{height:auto;overflow:visible;border:0}.viz .st{position:static;transform:none!important;width:auto!important;max-width:100%!important}}
 </style>
-<link rel="stylesheet" href="mejoras.css?v=7">
+<link rel="stylesheet" href="mejoras.css?v=8">
 </head>
 <body>
 <div class="layout">
@@ -286,7 +286,7 @@ const informe = t => {
   const cuerpo = t
     ? t.split("\n\n").map(p => `<p>${esc(p)}</p>`).join("")
     : "<p>Pendiente de redactar.</p>";
-  return `<div class="rep"><small>Informe de la sección</small>${cuerpo}</div>`;
+  return `<div class="rep"><small>-Informe de la sección-</small>${cuerpo}</div>`;
 };
 const members = D.integrantes.map(m => m.id);
 const sumCol = i => D.tareas.reduce((s, t) => s + (t.length > 2 ? (t[2+i] || 0) : 0), 0);

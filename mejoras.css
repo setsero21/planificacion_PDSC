@@ -53,7 +53,7 @@ ul.tags li{border:1px solid var(--line)}
   h3 { margin: 0 0 2mm; }
   p { orphans: 3; widows: 3; }
 
-  .pw { page: wide; }               /* página apaisada: título + figura juntos */
+  .pw { page: wide; }             
   .keep { break-inside: avoid; }
 
   figure { break-inside: avoid; box-shadow: none; }
