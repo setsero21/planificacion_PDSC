@@ -71,7 +71,7 @@ figure.viz:fullscreen .vw{height:calc(100vh - 6.5rem)}
 @media (max-width:820px){.viz .vw{height:60vh}}
 @media print{.viz .vbar span{display:none}.viz .vw{height:auto;overflow:visible;border:0}.viz .st{position:static;transform:none!important;width:auto!important;max-width:100%!important}}
 </style>
-<link rel="stylesheet" href="mejoras.css?v=4">
+<link rel="stylesheet" href="mejoras.css?v=5">
 </head>
 <body>
 <div class="layout">
@@ -451,6 +451,16 @@ function initViewer(fig){
   new ResizeObserver(()=>{if(fitted) doFit()}).observe(vw);
 }
 document.querySelectorAll("figure.viz").forEach(initViewer);
+const escala = { fig1: 3, fig4: 3 };
+Object.entries(escala).forEach(([id, s]) => {
+  const fig = document.getElementById(id), img = fig && fig.querySelector(".st");
+  if (!img) return;
+  const t = document.createElement("div"); t.className = "tiles";
+  for (let i = 0; i < s; i++)
+    t.insertAdjacentHTML("beforeend",
+      `<div class="tile"><img src="${esc(img.getAttribute("src"))}" alt="" style="width:${s*100}%;margin-left:-${i*100}%"></div>`);
+  fig.append(t);
+});
 
 /* Al imprimir, abre todos los desplegables */
 addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
