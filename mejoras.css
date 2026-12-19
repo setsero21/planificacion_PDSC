@@ -28,20 +28,7 @@ details[open]>summary::after{content:"–"}
 .bar{height:10px}
 .rep{border-radius:0 6px 6px 0}
 ul.tags li{border:1px solid var(--line)}
-.tiles{display:none}
 
-@media print{
-  /* Títulos y tabla de hitos viajan con sus figuras apaisadas */
-  #productos > h2, #pbs, #red, #red ~ .tw { page: wide; }
-
-  /* Diagramas anchos: se oculta el visor y se imprimen los trozos ampliados */
-  #fig1 .vw, #fig4 .vw { display: none; }
-  #fig1 .tiles, #fig4 .tiles { display: block; }
-  #fig1, #fig4 { break-inside: auto; }
-  .vbar { break-after: avoid; }
-  .tile { overflow: hidden; break-inside: avoid; margin-bottom: 3mm; border-bottom: .3pt dashed #999; }
-  .tile img { display: block; max-width: none; max-height: none; }
-}
 @media (max-width:820px){main{padding:1.25rem 1rem}#inicio{padding:1rem}h2{margin-top:3rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
@@ -51,8 +38,9 @@ ul.tags li{border:1px solid var(--line)}
   .d tbody tr:nth-child(even){background:none}
   summary::after{content:""}
 }
+.tiles{display:none}
+
 @page { size: A4; margin: 14mm 12mm; }
-@page wide { size: A4 landscape; margin: 10mm; }
 
 @media print {
   nav, .viz .vbar span, figcaption { display: none !important; }
@@ -61,7 +49,7 @@ ul.tags li{border:1px solid var(--line)}
   body { font-size: 10.5pt; background: #fff; }
 
   h2 { break-before: page; margin-top: 0; }
-  h2, h3, h4 { break-after: avoid; }
+  h2, h3, h4, .vbar { break-after: avoid; }
   p { orphans: 3; widows: 3; }
 
   figure { break-inside: avoid; }
@@ -69,10 +57,15 @@ ul.tags li{border:1px solid var(--line)}
   .viz .st {
     position: static; transform: none !important;
     width: auto !important; max-width: 100% !important;
-    max-height: 235mm; margin: 0 auto;
+    max-height: 225mm; margin: 0 auto;
   }
-  #fig0, #fig1, #fig4 { page: wide; }
-  #fig0 .st, #fig1 .st, #fig4 .st { max-height: 175mm; }
+
+  /* Diagramas muy anchos: trozos ampliados */
+  #fig1 .vw, #fig4 .vw { display: none; }
+  #fig1 .tiles, #fig4 .tiles { display: block; }
+  #fig1, #fig4 { break-inside: auto; }
+  .tile { overflow: hidden; break-inside: avoid; margin-bottom: 2mm; border-bottom: .3pt dashed #999; }
+  .tile img { display: block; max-width: none !important; max-height: none !important; }
 
   tr, .rep, details, summary { break-inside: avoid; }
   thead { display: table-header-group; }
